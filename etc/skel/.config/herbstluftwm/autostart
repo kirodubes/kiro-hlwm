@@ -68,6 +68,7 @@ hc keybind Control-Mod1-f       spawn firefox                       # browser
 hc keybind Control-Mod1-b       spawn brave                         # browser
 hc keybind Control-Mod1-e       spawn archlinux-tweak-tool          # system tool
 hc keybind Control-Mod1-p       spawn pamac-manager                 # package manager
+hc keybind Control-Mod1-h       spawn kiro-twm-tweak-tool           # resolution, wallpaper, theme, gaps
 
 # ── Window management ─────────────────────────────────────────────────────────
 hc keybind $Mod-q               close                               # close window
@@ -236,6 +237,9 @@ hc attr theme.normal.color   '#3b4252'
 hc attr theme.urgent.color   '#bf616a'
 hc attr theme.inner_width 0
 hc attr theme.background_color '#2e3440'
+
+# kiro-twm-tweak-tool settings (gap, border width, border colours); a missing or broken file changes nothing
+[ -f "$HOME/.config/herbstluftwm/kiro-settings.sh" ] && sh "$HOME/.config/herbstluftwm/kiro-settings.sh"
 hc set tree_style '╾│ ├└╼─┐'
 hc unlock
 

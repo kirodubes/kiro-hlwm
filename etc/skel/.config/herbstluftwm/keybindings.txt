@@ -35,6 +35,7 @@
   ctrl + alt + b          brave (browser)
   ctrl + alt + e          archlinux-tweak-tool
   ctrl + alt + p          pamac-manager
+  ctrl + alt + h          kiro-twm-tweak-tool (resolution, wallpaper, theme, gaps)
 
 ── 2. Window Management ───────────────────────────────────────────────────────
   super + q               close focused window

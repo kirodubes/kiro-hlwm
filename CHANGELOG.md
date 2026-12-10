@@ -6,12 +6,18 @@ newest first.
 ## 2026.12.10
 
 ### What Changed
+- **Ctrl+Alt+H opens the Kiro TWM Tweak Tool** (resolution, wallpaper, and herbstluftwm's gap, border width and
+  border colours). `autostart` runs the tool's `kiro-settings.sh` at the end of the Theme section, so the values
+  you pick there come back at every login and reload. The same change is in the twin kiro-hlwm-nemesis.
 - **The installer starts by itself on the live ISO.** A hlwm-only ISO built with KIB has no XFCE to launch
   Calamares, so the live session had nothing to install with. The session now starts it, the same way ohmychadwm
   and kiro-chadwm do.
   The same change is in the twin kiro-hlwm-nemesis, so a later promotion keeps it.
 
 ### Technical Details
+- The settings file is run with `sh`, not sourced (a broken file cannot stop the rest of autostart), and only
+  when it exists. Users who already have `~/.config/herbstluftwm` keep their own autostart; the tool's page offers
+  an "Add settings hook" button for them.
 - Right after the polkit agent: `[ -d /run/archiso/bootmnt ] && ! pgrep -x calamares >/dev/null && calamares_polkit -d -style kvantum`.
   The bootmnt folder exists only in the live session, so on an installed system the line does nothing; nothing has
   to remove it after the install. After the polkit agent, because `calamares_polkit` asks for the password through
@@ -19,6 +25,8 @@ newest first.
 - Existing users keep their own config (skel is copied once): only new users and fresh installs get the line.
 
 ### Files Modified
+- `etc/skel/.config/herbstluftwm/autostart`
+- `etc/skel/.config/herbstluftwm/keybindings.txt`
 - `etc/skel/.config/herbstluftwm/autostart`
 
 ## 2026.12.08
