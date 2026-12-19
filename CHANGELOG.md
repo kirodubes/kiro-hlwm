@@ -11,14 +11,19 @@ newest first.
   Ctrl+Shift+Print the interactive gnome-screenshot (it was flameshot, which moves to Super+Ctrl+Print, as on the
   other editions). Found while preparing the KiroTux herbstluftwm ISO (key compare with the released editions).
   New installs get it; an existing user copies the lines from `/etc/skel/.config/herbstluftwm/autostart`.
+- **No line across the wallpaper with a dock look.** fastcompmgr now starts with `-C` (no shadow on docks), as on
+  bspwm and dusk, where Plank's tall window drew a horizontal shadow line over the wallpaper. Same in the Super+G
+  toggle. herbstluftwm keeps the dock (it is not in the Premium app's no-dock list).
 
 ### Technical Details
 - Four `hc keybind` lines in `autostart` (launchers, window management and screenshot sections), with the same
   lines in `keybindings.txt`. All four apps are already on the KiroTux X11 ISOs. Same change in the twin.
+- `fastcompmgr -c -C` in `autostart` and `scripts/fastcompmgr-toggle.sh` (same flag as kiro-bspwm 26.12-08).
 
 ### Files Modified
 - `etc/skel/.config/herbstluftwm/autostart`
 - `etc/skel/.config/herbstluftwm/keybindings.txt`
+- `etc/skel/.config/herbstluftwm/scripts/fastcompmgr-toggle.sh`
 
 ## 2026.12.10
 

@@ -279,7 +279,7 @@ run /usr/lib/xfce4/notifyd/xfce4-notifyd             # Desktop notification daem
 
 # ── Compositor ────────────────────────────────────────────────────────────────
 # fastcompmgr is the lightweight default; toggle with super+g. One at a time.
-run fastcompmgr -c
+run fastcompmgr -c -C   # -C: no shadow on the dock (line across the wallpaper)
 
 # ── Keyboard ──────────────────────────────────────────────────────────────────
 run numlockx on                                      # Enable numlock on login
