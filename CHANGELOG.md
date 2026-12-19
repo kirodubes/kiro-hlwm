@@ -17,6 +17,10 @@ newest first.
 - **The default wallpaper is the Kiro wallpaper now**, as on bspwm, i3, Leftwm and qtile. It was a small square
   Kiro logo (1024x1024) that `--bg-fill` cropped and blew up on a wide screen (seen on the KiroTux live ISO).
   A wallpaper you picked yourself stays: `~/.fehbg` still wins.
+- **The tray stays on one screen.** Every bar had the tray, so the first bar to start took it and it hopped between
+  screens (right screen at login, middle after a reload, on a three-screen test box). Now the primary screen's bar
+  has it (else the first screen's); the other screens show the same bar without it. New logins and reloads only
+  after copying the two polybar files from `/etc/skel/.config/herbstluftwm/polybar/`.
 
 ### Technical Details
 - Four `hc keybind` lines in `autostart` (launchers, window management and screenshot sections), with the same
@@ -24,11 +28,16 @@ newest first.
 - `fastcompmgr -c -C` in `autostart` and `scripts/fastcompmgr-toggle.sh` (same flag as kiro-bspwm 26.12-08).
 - Wallpaper fallback `feh --bg-fill /usr/share/backgrounds/kiro/kiro-wallpaper.jpg` (3840x2160, kiro-system-files,
   already a dependency of every Kiro ISO); `bg/kiro.jpg` stays in the package for users whose `.fehbg` names it.
+- `polybar/config.ini`: `[bar/secondary]` inherits `bar/main` with `modules-right` minus `systray` (Premium's fallback
+  fonts in `bar/main` reach it through `inherit`). `polybar/launch.sh` picks the `(primary)` output from
+  `polybar --list-monitors`, else the first, for `main`; every other output runs `secondary`.
 
 ### Files Modified
 - `etc/skel/.config/herbstluftwm/autostart`
 - `etc/skel/.config/herbstluftwm/keybindings.txt`
 - `etc/skel/.config/herbstluftwm/scripts/fastcompmgr-toggle.sh`
+- `etc/skel/.config/herbstluftwm/polybar/config.ini`
+- `etc/skel/.config/herbstluftwm/polybar/launch.sh`
 
 ## 2026.12.10
 
