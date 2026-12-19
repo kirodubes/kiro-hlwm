@@ -287,11 +287,12 @@ run numlockx on                                      # Enable numlock on login
 # keysyms auto-adapt to a Belgian (be) layout in the Tags section.
 
 # ── Wallpaper ─────────────────────────────────────────────────────────────────
-# Restore the last wallpaper set by feh, else fall back to the default Kiro one.
+# Restore the last wallpaper set by feh, else fall back to the Kiro wallpaper (kiro-system-files),
+# as bspwm, i3, leftwm and qtile do.
 # A .fehbg written by Variety in another desktop points at a rotated-away temp
 # image and fails, so fall back on failure too, not only when it is missing.
 { [ -f "$HOME/.fehbg" ] && sh "$HOME/.fehbg"; } \
-    || feh --bg-fill ~/.config/herbstluftwm/bg/kiro.jpg &
+    || feh --bg-fill /usr/share/backgrounds/kiro/kiro-wallpaper.jpg &
 
 # ── Status bar ────────────────────────────────────────────────────────────────
 # polybar, shipped inside this config dir. launch.sh restarts it on every reload

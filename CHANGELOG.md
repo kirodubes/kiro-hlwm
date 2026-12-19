@@ -14,11 +14,16 @@ newest first.
 - **No line across the wallpaper with a dock look.** fastcompmgr now starts with `-C` (no shadow on docks), as on
   bspwm and dusk, where Plank's tall window drew a horizontal shadow line over the wallpaper. Same in the Super+G
   toggle. herbstluftwm keeps the dock (it is not in the Premium app's no-dock list).
+- **The default wallpaper is the Kiro wallpaper now**, as on bspwm, i3, Leftwm and qtile. It was a small square
+  Kiro logo (1024x1024) that `--bg-fill` cropped and blew up on a wide screen (seen on the KiroTux live ISO).
+  A wallpaper you picked yourself stays: `~/.fehbg` still wins.
 
 ### Technical Details
 - Four `hc keybind` lines in `autostart` (launchers, window management and screenshot sections), with the same
   lines in `keybindings.txt`. All four apps are already on the KiroTux X11 ISOs. Same change in the twin.
 - `fastcompmgr -c -C` in `autostart` and `scripts/fastcompmgr-toggle.sh` (same flag as kiro-bspwm 26.12-08).
+- Wallpaper fallback `feh --bg-fill /usr/share/backgrounds/kiro/kiro-wallpaper.jpg` (3840x2160, kiro-system-files,
+  already a dependency of every Kiro ISO); `bg/kiro.jpg` stays in the package for users whose `.fehbg` names it.
 
 ### Files Modified
 - `etc/skel/.config/herbstluftwm/autostart`
