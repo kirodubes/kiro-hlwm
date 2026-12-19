@@ -29,6 +29,11 @@ newest first.
   frame, and Super+A (split below) made a new empty one; either way a thin frame border stayed on the wallpaper
   with nothing in it (seen on picard). Super+Q (and Super+Shift+Q / Super+Shift+C) now removes the frame when it
   is left empty, and empty frames draw no border at all. Existing users copy the autostart from skel.
+- **Drag any window to another screen with Super + left mouse, as on ohmychadwm.** herbstluftwm only let you drag
+  floating windows; a tiled one did nothing. Now a tiled window comes along while you drag it and tiles again
+  where you let go: next to the window under the pointer, on whichever screen that is. Floating windows move as
+  before. New keys Super+Shift+comma / Super+Shift+period send the window to the screen on the left / right.
+  Tried on riker (three screens). Existing users copy `autostart` and `scripts/drag-window.sh` from skel.
 
 ### Technical Details
 - Four `hc keybind` lines in `autostart` (launchers, window management and screenshot sections), with the same
@@ -46,6 +51,16 @@ newest first.
   `focused_if_multiple` (that one drew the focused frame's border whenever a tag had two frames, empty or not).
   Tried live on picard first: no outline after a split or after closing, a window in a split frame keeps its
   border. A frame emptied by an app quitting by itself also stays invisible now; Super+W still merges it away.
+- `mousebind $Mod-Button1 call substitute WID clients.dragged.winid spawn scripts/drag-window.sh WID`. The script
+  floats a tiled client, starts `drag WID move` (returns at once), waits until `clients.dragged` is gone (button
+  released), takes the pointer from `xdotool getmouselocation`, picks the monitor from `list_monitors`, `jumpto`s
+  the tiled client under the pointer on that monitor's tag (else `focus_monitor`), then unfloats and `bring`s it.
+  An empty frame under the pointer can't be found (frames have no geometry attribute), so the window goes into
+  that screen's focused frame. A Super+click without moving leaves the window where it was.
+- `shift_to_monitor -l` / `-r`, not `-1` / `+1`: herbstluftwm numbers monitors in detection order (riker: 0 =
+  middle, 1 = left, 2 = right), so `-1` jumped to the wrong screen. The directions stop at the outer screen, no
+  wrap. `drag-window.sh` runs under the WM with no terminal: banner + `set -euo pipefail`, no colours or logging
+  (listed in Kiro-HQ TEMPLATE_EXCLUSIONS.md).
 
 ### Files Modified
 - `etc/skel/.config/herbstluftwm/autostart`
@@ -53,6 +68,7 @@ newest first.
 - `etc/skel/.config/herbstluftwm/scripts/fastcompmgr-toggle.sh`
 - `etc/skel/.config/herbstluftwm/polybar/config.ini`
 - `etc/skel/.config/herbstluftwm/polybar/launch.sh`
+- `etc/skel/.config/herbstluftwm/scripts/drag-window.sh` (new)
 
 ## 2026.12.10
 

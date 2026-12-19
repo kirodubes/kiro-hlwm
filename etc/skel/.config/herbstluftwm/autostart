@@ -157,6 +157,8 @@ hc keybind $Mod-Shift-grave     use_index -1 --skip-visible         # previous u
 hc keybind $Mod-comma           cycle_monitor -1                    # focus previous monitor
 hc keybind $Mod-period          cycle_monitor +1                    # focus next monitor
 hc keybind $Mod-BackSpace       cycle_monitor +1
+hc keybind $Mod-Shift-comma     shift_to_monitor -l                 # send window to the monitor on the left
+hc keybind $Mod-Shift-period    shift_to_monitor -r                 # send window to the monitor on the right
 
 # ── Session & desktop ─────────────────────────────────────────────────────────
 hc keybind $Mod-Shift-r         reload                              # reload this config
@@ -202,7 +204,8 @@ hc keybind XF86MonBrightnessUp   spawn brightnessctl -c backlight set 5%+
 hc keybind XF86MonBrightnessDown spawn brightnessctl -c backlight set 5%-
 
 # ── Mouse ─────────────────────────────────────────────────────────────────────
-hc mousebind $Mod-Button1 move
+# super + drag moves tiled windows too (to any frame or screen), like ohmychadwm
+hc mousebind $Mod-Button1 call substitute WID clients.dragged.winid spawn "$HOME/.config/herbstluftwm/scripts/drag-window.sh" WID
 hc mousebind $Mod-Button2 zoom
 hc mousebind $Mod-Button3 resize
 

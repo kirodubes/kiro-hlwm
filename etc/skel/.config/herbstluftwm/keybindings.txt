@@ -50,7 +50,7 @@
   super + i               jump to urgent window
   super + shift + Escape  xkill (force-kill a window)
   ctrl + shift + Escape   xfce4-taskmanager (task manager)
-  super + Mouse1 (drag)   move window
+  super + Mouse1 (drag)   move window (tiled too: to any frame or monitor)
   super + Mouse2          zoom (swap with the largest frame)
   super + Mouse3 (drag)   resize window
 
@@ -80,6 +80,8 @@
   super + comma           focus previous monitor
   super + period          focus next monitor
   super + BackSpace       focus next monitor
+  super + shift + comma   send window to the monitor on the left
+  super + shift + period  send window to the monitor on the right
 
 ── 6. Multimedia & Hardware ───────────────────────────────────────────────────
   XF86AudioRaiseVolume    raise volume (pamixer)
