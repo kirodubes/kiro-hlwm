@@ -50,6 +50,7 @@ hc keybind $Mod-space           spawn $ROFI                         # app launch
 hc keybind $Mod-r               spawn $ROFI                         # app launcher
 hc keybind $Mod-d               spawn $ROFI                         # app launcher
 hc keybind $Mod-Shift-d         spawn $ROFI                         # app launcher
+hc keybind Mod1-F2             spawn xfce4-appfinder --collapsed   # app finder
 hc keybind $Mod-e               spawn code                          # editor
 hc keybind $Mod-v               spawn pavucontrol                   # audio mixer
 hc keybind $Mod-F1              spawn vivaldi-stable                 # browser
@@ -79,6 +80,7 @@ hc keybind $Mod-Shift-f         set_attr clients.focus.floating toggle   # float
 hc keybind $Mod-s               floating toggle                     # float whole tag
 hc keybind $Mod-y               pseudotile toggle                   # keep floating size when tiled
 hc keybind $Mod-Shift-Escape    spawn xkill                         # force-kill a window
+hc keybind Control-Shift-Escape spawn xfce4-taskmanager            # task manager
 
 # Focus (hjkl + arrows)
 hc keybind $Mod-h               focus left
@@ -184,7 +186,8 @@ hc keybind $Mod-u               spawn sh -c 'maim -s | xclip -selection clipboar
 hc keybind $Mod-Control-u       spawn sh -c 'maim | xclip -selection clipboard -t image/png'      # full → clipboard
 hc keybind Print                spawn sh -c 'maim ~/Pictures/screenshot-$(date +%F-%H%M%S).png'   # full → Pictures
 hc keybind Control-Print        spawn xfce4-screenshooter                                         # interactive
-hc keybind Control-Shift-Print  spawn flameshot gui                                               # flameshot
+hc keybind Control-Shift-Print  spawn gnome-screenshot -i                                         # interactive
+hc keybind $Mod-Control-Print    spawn flameshot gui                                               # flameshot
 
 # ── Multimedia & hardware keys ────────────────────────────────────────────────
 hc keybind XF86AudioRaiseVolume spawn pamixer -i 5

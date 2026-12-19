@@ -17,6 +17,7 @@
   super + r               rofi drun (app launcher)
   super + d               rofi drun (app launcher)
   super + shift + d       rofi drun (app launcher)
+  alt + F2                xfce4-appfinder (app finder)
   super + F11             rofi drun (app launcher)
   super + F12             rofi drun (app launcher)
   super + e               code (editor)
@@ -48,6 +49,7 @@
   super + c               cycle windows within the frame
   super + i               jump to urgent window
   super + shift + Escape  xkill (force-kill a window)
+  ctrl + shift + Escape   xfce4-taskmanager (task manager)
   super + Mouse1 (drag)   move window
   super + Mouse2          zoom (swap with the largest frame)
   super + Mouse3 (drag)   resize window
@@ -106,7 +108,8 @@
   super + ctrl + u        fullscreen screenshot to clipboard (maim)
   Print                   full screenshot to Pictures (maim)
   ctrl + Print            xfce4-screenshooter (interactive)
-  ctrl + shift + Print    flameshot gui
+  ctrl + shift + Print    gnome-screenshot (interactive)
+  super + ctrl + Print    flameshot gui
 
 ── 8. System & Session ────────────────────────────────────────────────────────
   super + shift + r       reload herbstluftwm config

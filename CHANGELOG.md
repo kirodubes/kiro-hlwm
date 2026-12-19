@@ -3,6 +3,23 @@
 All notable changes to **kiro-hlwm** are documented here. Dates are `YYYY.MM.DD`,
 newest first.
 
+## 2026.12.19
+
+### What Changed
+- **The keys every Kiro tiling WM has now work on herbstluftwm too:** Alt+F2 opens the app finder
+  (xfce4-appfinder), Ctrl+Shift+Escape the task manager (xfce4-taskmanager), Super+Ctrl+Print flameshot, and
+  Ctrl+Shift+Print the interactive gnome-screenshot (it was flameshot, which moves to Super+Ctrl+Print, as on the
+  other editions). Found while preparing the KiroTux herbstluftwm ISO (key compare with the released editions).
+  New installs get it; an existing user copies the lines from `/etc/skel/.config/herbstluftwm/autostart`.
+
+### Technical Details
+- Four `hc keybind` lines in `autostart` (launchers, window management and screenshot sections), with the same
+  lines in `keybindings.txt`. All four apps are already on the KiroTux X11 ISOs. Same change in the twin.
+
+### Files Modified
+- `etc/skel/.config/herbstluftwm/autostart`
+- `etc/skel/.config/herbstluftwm/keybindings.txt`
+
 ## 2026.12.10
 
 ### What Changed
