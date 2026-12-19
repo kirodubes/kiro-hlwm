@@ -25,6 +25,11 @@ newest first.
   popups appeared at the very top right, over the clock (three-screen test box). They now show at the bottom right,
   unless you picked a place for them yourself.
 
+- **No border left behind on an empty frame.** Closing the last window of a split frame with Super+Q kept the
+  frame, and Super+A (split below) made a new empty one; either way a thin frame border stayed on the wallpaper
+  with nothing in it (seen on picard). Super+Q (and Super+Shift+Q / Super+Shift+C) now removes the frame when it
+  is left empty, and empty frames draw no border at all. Existing users copy the autostart from skel.
+
 ### Technical Details
 - Four `hc keybind` lines in `autostart` (launchers, window management and screenshot sections), with the same
   lines in `keybindings.txt`. All four apps are already on the KiroTux X11 ISOs. Same change in the twin.
@@ -37,6 +42,10 @@ newest first.
 - `autostart`: `xfconf-query -c xfce4-notifyd -p /notify-location -n -t string -s bottom-right`, only when the
   property is unset, before xfce4-notifyd starts. herbstluftwm 0.9.6 has no `_NET_WORKAREA`, and notifyd 0.9.7 places
   popups in `gdk_monitor_get_workarea` with no offset setting.
+- Close binds use `close_and_remove` instead of `close`; `show_frame_decorations` is `nonempty` instead of
+  `focused_if_multiple` (that one drew the focused frame's border whenever a tag had two frames, empty or not).
+  Tried live on picard first: no outline after a split or after closing, a window in a split frame keeps its
+  border. A frame emptied by an app quitting by itself also stays invisible now; Super+W still merges it away.
 
 ### Files Modified
 - `etc/skel/.config/herbstluftwm/autostart`

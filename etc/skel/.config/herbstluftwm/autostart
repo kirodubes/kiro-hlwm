@@ -72,9 +72,9 @@ hc keybind Control-Mod1-p       spawn pamac-manager                 # package ma
 hc keybind Control-Mod1-h       spawn kiro-twm-tweak-tool           # resolution, wallpaper, theme, gaps
 
 # ── Window management ─────────────────────────────────────────────────────────
-hc keybind $Mod-q               close                               # close window
-hc keybind $Mod-Shift-q         close
-hc keybind $Mod-Shift-c         close
+hc keybind $Mod-q               close_and_remove                    # close window + drop its frame if empty
+hc keybind $Mod-Shift-q         close_and_remove
+hc keybind $Mod-Shift-c         close_and_remove
 hc keybind $Mod-f               fullscreen toggle                   # fullscreen
 hc keybind $Mod-Shift-f         set_attr clients.focus.floating toggle   # float this window
 hc keybind $Mod-s               floating toggle                     # float whole tag
@@ -230,7 +230,7 @@ hc set frame_padding 0
 hc set smart_window_surroundings off
 hc set smart_frame_surroundings on
 hc set mouse_recenter_gap 0
-hc set show_frame_decorations 'focused_if_multiple'
+hc set show_frame_decorations 'nonempty'           # empty frames draw nothing: no leftover border after Super+Q or Super+A
 hc attr theme.title_height 0
 hc attr theme.title_when never
 hc attr theme.border_width 3

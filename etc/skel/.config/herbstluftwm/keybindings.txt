@@ -39,9 +39,9 @@
   ctrl + alt + h          kiro-twm-tweak-tool (resolution, wallpaper, theme, gaps)
 
 ── 2. Window Management ───────────────────────────────────────────────────────
-  super + q               close focused window
-  super + shift + q       close focused window
-  super + shift + c       close focused window
+  super + q               close focused window (its frame goes too when empty)
+  super + shift + q       close focused window (its frame goes too when empty)
+  super + shift + c       close focused window (its frame goes too when empty)
   super + f               toggle fullscreen
   super + shift + f       toggle floating (focused window)
   super + s               toggle floating mode (whole tag)
@@ -70,7 +70,7 @@
   super + shift + arrows   move window left/down/up/right
   super + ctrl + h/j/k/l   resize frame
   super + o               split frame to the right
-  super + a               split frame below
+  super + a               split frame below (empty frame shows no border)
   super + ctrl + space    explode frame into subframes
   super + w               merge frame into its parent
   super + m               cycle frame layout
