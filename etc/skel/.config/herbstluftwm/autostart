@@ -275,6 +275,10 @@ run /usr/lib/polkit-gnome/polkit-gnome-authentication-agent-1  # Polkit auth pop
 # installed). After the polkit agent, because calamares_polkit asks for the password through pkexec. The pgrep
 # guard keeps a reload of this script from opening a second installer.
 sh -c '[ -d /run/archiso/bootmnt ] && ! pgrep -x calamares >/dev/null && calamares_polkit -d -style kvantum' &
+# herbstluftwm publishes no _NET_WORKAREA, so xfce4-notifyd put its top-right popups over the bar's clock.
+# Bottom right instead, only while the user never picked a place (Kiro XFCE sets one; a user's choice stays).
+xfconf-query -c xfce4-notifyd -p /notify-location >/dev/null 2>&1 \
+    || xfconf-query -c xfce4-notifyd -p /notify-location -n -t string -s bottom-right
 run /usr/lib/xfce4/notifyd/xfce4-notifyd             # Desktop notification daemon
 
 # ── Compositor ────────────────────────────────────────────────────────────────

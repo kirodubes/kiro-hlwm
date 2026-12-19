@@ -21,6 +21,9 @@ newest first.
   screens (right screen at login, middle after a reload, on a three-screen test box). Now the primary screen's bar
   has it (else the first screen's); the other screens show the same bar without it. New logins and reloads only
   after copying the two polybar files from `/etc/skel/.config/herbstluftwm/polybar/`.
+- **Notifications no longer cover the bar's clock.** herbstluftwm tells apps nothing about the bar's space, so
+  popups appeared at the very top right, over the clock (three-screen test box). They now show at the bottom right,
+  unless you picked a place for them yourself.
 
 ### Technical Details
 - Four `hc keybind` lines in `autostart` (launchers, window management and screenshot sections), with the same
@@ -31,6 +34,9 @@ newest first.
 - `polybar/config.ini`: `[bar/secondary]` inherits `bar/main` with `modules-right` minus `systray` (Premium's fallback
   fonts in `bar/main` reach it through `inherit`). `polybar/launch.sh` picks the `(primary)` output from
   `polybar --list-monitors`, else the first, for `main`; every other output runs `secondary`.
+- `autostart`: `xfconf-query -c xfce4-notifyd -p /notify-location -n -t string -s bottom-right`, only when the
+  property is unset, before xfce4-notifyd starts. herbstluftwm 0.9.6 has no `_NET_WORKAREA`, and notifyd 0.9.7 places
+  popups in `gdk_monitor_get_workarea` with no offset setting.
 
 ### Files Modified
 - `etc/skel/.config/herbstluftwm/autostart`
