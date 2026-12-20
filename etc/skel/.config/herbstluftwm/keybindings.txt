@@ -121,6 +121,7 @@
   ctrl + alt + r          archlinux-betterlockscreen (lock screen)
   super + shift + x       kiro-powermenu
   super + ctrl + s        kiro-keybindings (show this cheatsheet)
+  super + ctrl + shift + g  gaming-tweak-tool (Steam, GameMode, game tweaks)
   super + b               toggle status bar (polybar)
   super + g               toggle compositor (fastcompmgr)
   ctrl + alt + shift + Delete  quit herbstluftwm

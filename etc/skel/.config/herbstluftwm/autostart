@@ -168,6 +168,7 @@ hc keybind Control-Mod1-l       spawn archlinux-logout --settings  # logout sett
 hc keybind Control-Mod1-r       spawn archlinux-betterlockscreen   # lock screen
 hc keybind $Mod-Shift-x         spawn kiro-powermenu                # power menu
 hc keybind $Mod-Control-s       spawn kiro-keybindings             # keybindings cheatsheet
+hc keybind $Mod-Control-Shift-g   spawn gaming-tweak-tool          # Gaming Tweak Tool (Premium when installed)
 hc keybind $Mod-b               spawn polybar-msg cmd toggle       # toggle status bar
 hc keybind $Mod-g               spawn $HOME/.config/herbstluftwm/scripts/fastcompmgr-toggle.sh  # toggle compositor
 hc keybind Control-Mod1-Shift-Delete  quit                         # quit herbstluftwm

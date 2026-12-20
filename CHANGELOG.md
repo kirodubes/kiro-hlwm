@@ -3,6 +3,17 @@
 All notable changes to **kiro-hlwm** are documented here. Dates are `YYYY.MM.DD`,
 newest first.
 
+## 2026.12.20
+
+### What Changed
+- **Super+Ctrl+Shift+G opens the Gaming Tweak Tool.** The key runs `gaming-tweak-tool`; when the paid Premium is installed the same command opens Premium. It sits next to Super+Ctrl+S (kiro-keybindings) and is listed in the keybindings cheatsheet.
+
+### Technical Details
+- Added in the same syntax as the existing `kiro-keybindings` (Super+Ctrl+S) binding, directly after it; no existing Super+Ctrl+Shift+G binding was present. Cheatsheet line: `super + ctrl + shift + g  gaming-tweak-tool (Steam, GameMode, game tweaks)`.
+
+### Files Modified
+- `etc/skel/.config/herbstluftwm/autostart`, `etc/skel/.config/herbstluftwm/keybindings.txt`
+
 ## 2026.12.19
 
 ### What Changed
