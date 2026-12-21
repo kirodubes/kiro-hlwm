@@ -71,7 +71,6 @@
   super + ctrl + h/j/k/l   resize frame
   super + o               split frame to the right
   super + a               split frame below (empty frame shows no border)
-  super + ctrl + space    explode frame into subframes
   super + w               merge frame into its parent
   super + m               cycle frame layout
   super + p               cycle layouts (vertical / horizontal / max / grid)
@@ -104,6 +103,7 @@
   alt + Left              variety: previous wallpaper
   alt + Up                variety: toggle pause
   alt + Down              variety: resume
+  super + ctrl + space    variety: wallpaper selector
 
 ── 7. Screenshots ─────────────────────────────────────────────────────────────
   super + u               region screenshot to clipboard (maim)

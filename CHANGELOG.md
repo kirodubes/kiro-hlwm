@@ -3,6 +3,15 @@
 All notable changes to **kiro-hlwm** are documented here. Dates are `YYYY.MM.DD`,
 newest first.
 
+## 2026.12.21
+
+### What Changed
+- **Super+Ctrl+Space opens the Variety wallpaper selector, as on ohmychadwm and every other X11 TWM.** It ran
+  `split explode`; that key is gone, not moved (Erik). The keybindings sheet lists the selector under Wallpaper.
+
+### Files Modified
+- `etc/skel/.config/herbstluftwm/autostart`, `etc/skel/.config/herbstluftwm/keybindings.txt`
+
 ## 2026.12.20
 
 ### What Changed

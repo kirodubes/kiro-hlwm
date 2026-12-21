@@ -112,7 +112,6 @@ hc keybind $Mod-Control-k       resize up    +$resizestep
 hc keybind $Mod-Control-l       resize right +$resizestep
 hc keybind $Mod-o               split right  0.5                    # split frame → right
 hc keybind $Mod-a               split bottom 0.5                    # split frame → below
-hc keybind $Mod-Control-space   split explode                      # explode into subframes
 hc keybind $Mod-w               remove                             # merge frame into parent
 hc keybind $Mod-m               cycle_layout +1                    # cycle frame layout
 hc keybind $Mod-p               cycle_layout +1 vertical horizontal max grid   # explicit layouts
@@ -183,6 +182,7 @@ hc keybind Mod1-Right          spawn variety -n                    # next wallpa
 hc keybind Mod1-Left           spawn variety -p                    # previous wallpaper
 hc keybind Mod1-Up             spawn variety --toggle-pause        # toggle pause
 hc keybind Mod1-Down           spawn variety --resume              # resume
+hc keybind $Mod-Control-space   spawn variety --selector            # wallpaper selector (as on ohmychadwm)
 
 # ── Screenshots ───────────────────────────────────────────────────────────────
 hc keybind $Mod-u               spawn sh -c 'maim -s | xclip -selection clipboard -t image/png'   # region → clipboard
