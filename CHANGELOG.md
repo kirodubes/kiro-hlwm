@@ -3,6 +3,15 @@
 All notable changes to **kiro-hlwm** are documented here. Dates are `YYYY.MM.DD`,
 newest first.
 
+## 2026.12.29
+
+### Dialogs open in the middle of the screen
+
+- **What Changed:** a question window, such as the installer's "Install Now", opened in the top left corner. It now opens in the centre.
+- **Technical Details:** `floatplacement=center` on the dialog rule only; other floating windows keep `smart`. Tested on a virtual
+  1920x1080 screen: a dialog moved from 5,5 to 883,490. New users get it; existing users keep their own configuration.
+- **Files Modified:** `autostart`, `CHANGELOG.md`
+
 ## 2026.12.26
 
 ### Super + Ctrl + Shift + V: Virtual Machine Tweak Tool
